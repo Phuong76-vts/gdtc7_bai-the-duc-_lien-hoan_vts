@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDTC 7 – Bài thể dục liên hoàn (nhịp 1–10)</title>
+<style>
+:root{--chu:#12283a;--phu:#4f6578;--nen:#eef7ff;--the:#fff;--chinh:#0a6fc2;--dam:#08477d;--cam:#f26a1b;--la:#178a4c;--do:#c8382f;--vien:#d5e6f4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--chu);line-height:1.55;font-size:17px;min-height:100vh;
+ background:radial-gradient(circle at 0% 0%,#cfeaff 0,transparent 40%),radial-gradient(circle at 100% 10%,#ffe3c9 0,transparent 35%),linear-gradient(#f4faff,#e8f5ee)}
+header{display:flex;align-items:center;gap:14px;padding:14px 20px;max-width:1180px;margin:auto}
+header h1{font-size:22px;line-height:1.2;color:var(--dam)}
+header small{display:block;color:var(--phu);font-size:14px;font-weight:600}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 10px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-block:1px solid var(--vien)}
+nav button{border:0;background:transparent;border-radius:99px;padding:9px 15px;font:600 15px inherit;font-family:inherit;color:var(--dam);cursor:pointer}
+nav button.on{background:linear-gradient(135deg,var(--chinh),var(--dam));color:#fff}
+main{max-width:1180px;margin:auto;padding:18px 14px 40px}
+section{display:none}section.on{display:block;animation:hien .3s}
+@keyframes hien{from{opacity:0;transform:translateY(6px)}}
+h2{font-size:24px;color:var(--dam);margin-bottom:10px}
+h3{font-size:18px;color:var(--dam);margin-bottom:6px}
+.luoi{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(8,71,125,.08)}
+.hai{display:grid;gap:14px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:820px){.hai{grid-template-columns:1fr}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.nut{border:0;border-radius:14px;padding:11px 18px;min-height:46px;font:700 16px "Segoe UI",system-ui,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--chinh),var(--dam));box-shadow:0 4px 12px rgba(10,111,194,.28)}
+.nut:hover{transform:translateY(-2px)}.nut:active{transform:translateY(1px)}
+.nut.phu{background:#fff;color:var(--dam);border:2px solid var(--vien);box-shadow:none}
+.nut.cam{background:linear-gradient(135deg,#ff8a2a,#e0550c)}
+.nut.on{background:linear-gradient(135deg,#1ba85d,#0f6e3b);color:#fff;border-color:transparent}
+.hang{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.san{width:100%;display:block;border-radius:16px;background:linear-gradient(#dff1ff 0,#f3fbff 68%,#cfe9d6 68%,#b9dfc4)}
+.dai{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:10px}
+.dai button{border:2px solid var(--vien);background:#fff;border-radius:10px;padding:8px 0;font:700 15px "Segoe UI",sans-serif;color:var(--dam);cursor:pointer;min-height:40px}
+.dai button.on{background:var(--cam);border-color:var(--cam);color:#fff}
+@media(max-width:560px){.dai{grid-template-columns:repeat(6,1fr)}}
+.sonhip{font-size:64px;font-weight:800;color:var(--cam);line-height:1}
+.moTa{font-size:19px;margin:8px 0}
+.nho{font-size:14px;color:var(--phu)}
+.chuY{background:#fff6e9;border-left:5px solid var(--cam);border-radius:10px;padding:10px 12px;margin-top:10px}
+.dongho{font-size:58px;font-weight:800;text-align:center;color:var(--dam);font-variant-numeric:tabular-nums}
+label.tick{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:2px solid var(--vien);border-radius:12px;margin:6px 0;cursor:pointer;background:#fff}
+label.tick input{width:22px;height:22px;accent-color:var(--la);flex:none}
+label.tick:has(input:checked){border-color:var(--la);background:#ecfaf1}
+select,input[type=range]{font:inherit;accent-color:var(--chinh)}
+select{padding:8px 10px;border-radius:10px;border:2px solid var(--vien);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{vertical-align:top;border-bottom:1px solid var(--vien);padding:7px 4px;text-align:left}
+.sao{font-size:26px;border:0;background:none;cursor:pointer;color:#c5d3df;padding:0 1px}.sao.on{color:#f5a400}
+.dapan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.dapan button{border:2px solid var(--vien);background:#fff;border-radius:14px;padding:14px;font:700 17px "Segoe UI",sans-serif;color:var(--dam);cursor:pointer}
+.dapan button.dung{background:#e3f7ea;border-color:var(--la);color:var(--la)}
+.dapan button.sai{background:#fdeaea;border-color:var(--do);color:var(--do);animation:rung .35s}
+@keyframes rung{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.giay{position:fixed;top:-12px;width:9px;height:14px;z-index:20;animation:roi 1.4s ease-in forwards}
+@keyframes roi{to{transform:translateY(105vh) rotate(540deg)}}
+footer{text-align:center;padding:16px;color:var(--phu);font-size:14px}
+footer b{color:var(--do)}
+.anhnho{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}
+.anhnho button{border:2px solid var(--vien);background:#fff;border-radius:12px;cursor:pointer;padding:4px;font:700 13px "Segoe UI",sans-serif;color:var(--dam)}
+.anhnho button:hover{border-color:var(--cam)}
+.anhnho svg{width:100%;height:auto;display:block}
+.doi{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:760px){.doi{grid-template-columns:1fr}}
+.khung{position:relative;aspect-ratio:21/20;border-radius:16px;overflow:hidden;background:#0d2436}
+.khung>svg,.khung>video{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.khung>video{object-fit:cover;transform:scaleX(-1)}
+.nut:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}.khung .nhan{position:absolute;left:10px;bottom:10px;background:#000a;color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;font-size:14px}
+#gNen{display:grid;place-items:center;position:absolute;inset:0;color:#cfe6fa;text-align:center;padding:20px}
+#gDem{position:absolute;inset:0;display:grid;place-items:center;font-size:130px;font-weight:800;color:#fff;text-shadow:0 4px 24px #000;pointer-events:none}
+.soanh{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:10px}
+.cap{background:#fff;border:2px solid var(--vien);border-radius:14px;padding:8px;cursor:pointer;font:700 14px "Segoe UI",sans-serif;color:var(--dam)}
+.cap.dat{border-color:var(--la);background:#ecfaf1}
+.cap .hai2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}
+.cap img,.cap svg{width:100%;aspect-ratio:21/20;border-radius:8px;display:block;background:#e6f3ff}
+</style>
+</head>
+<body>
+<header>
+ <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="28" fill="#0a6fc2"/><circle cx="29" cy="15" r="6" fill="#ffd9b8"/><path d="M12 14 L29 26 L46 14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M29 25 V36 L19 50 M29 36 L39 50" stroke="#ffb15c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div><h1>Bài thể dục liên hoàn · nhịp 1–10</h1><small>Giáo dục thể chất 7 · Kết nối tri thức · Chủ đề 4: Bài tập thể dục – Bài 1</small></div>
+</header>
+<nav id="menu"></nav>
+<main>
+
+<section id="trang-chu">
+ <div class="hai">
+  <div class="the">
+   <h2>Hôm nay mình học gì?</h2>
+   <ul>
+    <li>Tập được từ <b>nhịp 1 đến nhịp 10</b> của bài thể dục liên hoàn.</li>
+    <li>Chủ động, tích cực <b>phối hợp nhóm</b> khi tập và rèn luyện tư thế.</li>
+   </ul>
+   <div class="hang">
+    <button class="nut cam" data-di="khoi-dong">▶ Bắt đầu: Khởi động</button>
+    <button class="nut phu" data-di="hoc">Xem 10 nhịp</button>
+   </div>
+   <div class="anhnho" id="anhNho"></div>
+  </div>
+  <div class="the"><svg class="san" id="svBia" viewBox="0 0 420 400" role="img" aria-label="Hình người tập chạy lần lượt 10 nhịp"></svg></div>
+ </div>
+</section>
+
+<section id="khoi-dong">
+ <div class="luoi">
+  <div class="the">
+   <h2>Khởi động</h2>
+   <h3>Khởi động chung</h3>
+   <label class="tick"><input type="checkbox">Chạy tại chỗ</label>
+   <label class="tick"><input type="checkbox">Xoay các khớp</label>
+   <h3 style="margin-top:12px">Khởi động chuyên môn</h3>
+   <label class="tick"><input type="checkbox">Ôn bài thể dục liên hoàn đã học ở lớp 6</label>
+  </div>
+  <div class="the">
+   <h2>Đồng hồ</h2>
+   <div class="dongho" id="dh">02:00</div>
+   <div class="hang" style="justify-content:center">
+    <button class="nut phu" data-phut="1">1 phút</button><button class="nut phu" data-phut="2">2 phút</button><button class="nut phu" data-phut="3">3 phút</button>
+    <button class="nut" id="dhChay">▶ Chạy</button>
+   </div>
+   <p class="nho" style="text-align:center;margin-top:8px">Hết giờ có tiếng chuông.</p>
+   <div class="hang" style="justify-content:center"><button class="nut cam" data-di="tro-choi">🐸 Trò chơi bật nhảy tiếp sức</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="hoc">
+ <div class="hai">
+  <div class="the">
+   <svg class="san" id="svTap" viewBox="0 0 420 400" role="img" aria-label="Hình minh hoạ động tác"></svg>
+   <div class="dai" id="daiNhip"></div>
+   <div class="hang">
+    <button class="nut" id="chay">▶ Tập liên hoàn</button>
+    <button class="nut phu" id="truoc">◀ Nhịp trước</button>
+    <button class="nut phu" id="sau">Nhịp sau ▶</button>
+    <button class="nut phu" id="guong">🪞 Soi gương: tắt</button>
+   </div>
+   <div class="hang">
+    <span>Tốc độ:</span>
+    <select id="tocDo"><option value="2000">Chậm</option><option value="1300" selected>Vừa</option><option value="900">Nhanh</option></select>
+    <span>Tập đoạn:</span>
+    <select id="doan"><option value="1-10" selected>Nhịp 1 → 10</option><option value="1-6">Nhịp 1 → 6</option><option value="7-10">Nhịp 7 → 10</option></select>
+    <button class="nut phu on" id="tieng">🔊 Đếm nhịp: bật</button>
+   </div>
+  </div>
+  <div class="the">
+   <div class="sonhip" id="so">CB</div>
+   <h3 id="ten"></h3>
+   <p class="moTa" id="moTa"></p>
+   <div class="chuY"><b>Tự kiểm khi dừng lại:</b><ul id="chuY"></ul></div>
+   <div class="hang"><button class="nut phu" id="doc">🗣 Đọc hướng dẫn</button></div>
+   <p class="nho" style="margin-top:10px">Trái – phải tính theo <b>người tập</b>. Khi HS đứng đối diện màn hình và làm theo, bật <b>Soi gương</b>.</p>
+  </div>
+ </div>
+</section>
+
+<section id="guong-tap">
+ <div class="the">
+  <h2>📷 Gương tập: em và hình mẫu</h2>
+  <div class="doi">
+   <div class="khung"><svg class="san" id="svGuong" viewBox="0 0 420 400"></svg><span class="nhan">Hình mẫu (soi gương)</span></div>
+   <div class="khung"><div id="gNen">Đặt máy cách chỗ đứng khoảng 3 m, ngang tầm hông,<br>sao cho thấy trọn từ đầu tới chân.</div><video id="gVideo" muted playsinline></video><span class="nhan">Em đang tập</span><div id="gDem"></div></div>
+  </div>
+  <div class="hang">
+   <button class="nut cam" id="gBat">📷 Bật camera</button>
+   <button class="nut" id="gTap" disabled>▶ Tập cùng mẫu (10 nhịp)</button>
+   <button class="nut phu" id="gXem" disabled>🐢 Xem lại chậm</button>
+   <button class="nut phu" id="gXoa" disabled>🗑 Xoá hình, tắt camera</button>
+   <span>Tốc độ:</span><select id="gToc"><option value="3500" selected>Tập chậm</option><option value="2500">Vừa</option><option value="1500">Nhanh</option></select>
+  </div>
+  <p class="moTa" id="gTin" aria-live="polite"></p>
+  <p class="nho">🔒 Hình chỉ nằm trên máy này khi trang đang mở: không lưu thành tệp, không gửi đi đâu; rời màn này là xoá. Quay ở trường thì do giáo viên tổ chức và được các em đồng ý.</p>
+ </div>
+ <div class="the" id="gKQ" hidden style="margin-top:14px">
+  <h3>So 10 nhịp: ảnh của em cạnh hình mẫu</h3>
+  <p class="nho">Nhìn kĩ tay, chân, thân rồi bấm vào nhịp mình thấy đã đúng.</p>
+  <div class="soanh" id="gAnh"></div>
+  <p class="moTa" id="gDiem"></p>
+ </div>
+</section>
+
+<section id="luyen-tap">
+ <div class="hang" style="margin:0 0 12px">
+  <button class="nut phu on" data-nhom="ca-nhan">👤 Cá nhân</button>
+  <button class="nut phu" data-nhom="cap-doi">👥 Cặp đôi</button>
+  <button class="nut phu" data-nhom="nhom">👨‍👩‍👧‍👦 Nhóm</button>
+ </div>
+ <div class="hai">
+  <div class="the">
+   <h2 id="ltTen"></h2>
+   <ol id="ltViec"></ol>
+   <svg class="san" id="svLT" viewBox="0 0 420 220"></svg>
+   <div class="hang"><button class="nut cam" data-di="hoc">▶ Mở máy đếm nhịp</button></div>
+  </div>
+  <div class="the">
+   <h3>Phiếu tự đánh giá / đánh giá bạn</h3>
+   <div class="hang" style="margin:0 0 8px">
+    <span>Mã HS:</span><select id="maHS"></select>
+    <span>Người chấm:</span><select id="nguoiCham"><option>Tự đánh giá</option><option>Bạn đánh giá</option><option>Nhóm đánh giá</option></select>
+   </div>
+   <table id="bangSao"></table>
+   <div class="hang"><button class="nut" id="luu">💾 Lưu phiếu</button><button class="nut phu" id="xuat">⬇ Xuất CSV</button></div>
+   <p class="nho" id="daLuu"></p>
+  </div>
+ </div>
+</section>
+
+<section id="tro-choi">
+ <div class="hang" style="margin:0 0 12px">
+  <button class="nut phu on" data-tc="1">🐸 Bật nhảy tiếp sức</button>
+  <button class="nut phu" data-tc="2">⚽ Giữ bóng bằng lưng</button>
+ </div>
+ <div class="hai">
+  <div class="the">
+   <svg class="san" id="svTC" viewBox="0 0 600 320" style="background:#dff0e4"></svg>
+   <div class="hang"><button class="nut" id="moPhong">▶ Xem mô phỏng cách chơi</button></div>
+  </div>
+  <div class="the">
+   <h2 id="tcTen"></h2>
+   <h3>Chuẩn bị</h3><p id="tcCB"></p>
+   <h3 style="margin-top:8px">Cách chơi</h3><ul id="tcCach"></ul>
+   <div class="chuY" id="tcAT"></div>
+  </div>
+ </div>
+</section>
+
+<section id="thu-tai">
+ <div class="hai">
+  <div class="the">
+   <h2>Thử tài: nhìn hình đoán nhịp</h2>
+   <svg class="san" id="svDoan" viewBox="0 0 420 400"></svg>
+  </div>
+  <div class="the">
+   <p class="nho" id="tien"></p>
+   <p class="moTa" id="cauHoi"></p>
+   <div class="dapan" id="dapAn"></div>
+   <p class="moTa" id="phanHoi" aria-live="polite"></p>
+   <div class="hang"><button class="nut" id="tiep" hidden>Câu tiếp ▶</button><button class="nut phu" id="lamLai">↺ Làm lại từ đầu</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="van-dung">
+ <div class="luoi">
+  <div class="the">
+   <h2>Vận dụng</h2>
+   <ul>
+    <li>Rủ bạn chơi lại hai trò chơi đã học khi hoạt động ngoại khoá ở trường hoặc vui chơi ở nhà.</li>
+    <li>Dùng nhịp 1–10 để tập thể dục <b>buổi sáng</b> hoặc <b>giữa giờ</b>.</li>
+   </ul>
+   <div class="hang"><button class="nut cam" data-di="hoc">▶ Tập cùng máy đếm nhịp</button></div>
+  </div>
+  <div class="the">
+   <h3>Sổ tập tuần này của em</h3>
+   <div id="tuan"></div>
+   <p class="moTa" id="tong"></p>
+   <p class="nho">Đánh dấu được lưu trên trình duyệt của máy này.</p>
+  </div>
+  <div class="the">
+   <h3>Để tập an toàn</h3>
+   <ul><li>Khởi động kĩ trước khi tập.</li><li>Chọn chỗ phẳng, không trơn, đủ khoảng cách với bạn.</li><li>Thấy đau, chóng mặt thì dừng và báo ngay cho thầy cô hoặc người lớn.</li></ul>
+  </div>
+ </div>
+</section>
+<section id="thong-tin">
+ <div class="luoi">
+  <div class="the"><h2>Thông tin học liệu</h2>
+   <table>
+    <tr><th>Tên học liệu</th><td>Bài thể dục liên hoàn (từ nhịp 1 đến nhịp 10)</td></tr>
+    <tr><th>Loại học liệu</th><td>Bài giảng số</td></tr>
+    <tr><th>Môn học</th><td>Giáo dục thể chất</td></tr>
+    <tr><th>Cấp, lớp</th><td>Trung học cơ sở, lớp 7</td></tr>
+    <tr><th>Chủ đề / bài</th><td>Chủ đề 4: Bài tập thể dục – Bài 1</td></tr>
+    <tr><th>Tác giả</th><td>Phạm Văn Nhanh – Trường THCS Võ Thị Sáu</td></tr>
+    <tr><th>Cập nhật</th><td>Tháng 12/2026</td></tr>
+   </table></div>
+  <div class="the"><h2>Mục đích, yêu cầu</h2>
+   <h3>Yêu cầu cần đạt</h3><ul><li>Thực hiện được từ nhịp 1 đến nhịp 10 của bài thể dục liên hoàn.</li><li>Chủ động, tích cực phối hợp nhóm trong luyện tập và rèn luyện tư thế.</li></ul>
+   <h3>Đối tượng và mục đích sử dụng</h3><p>Giáo viên trình chiếu khi dạy bài mới, tổ chức luyện tập; học sinh lớp 7 xem lại, tự luyện và tự đánh giá ở nhà.</p></div>
+  <div class="the"><h2>Hướng dẫn khai thác</h2>
+   <h3>Giáo viên</h3><ul><li>Chiếu lên TV/máy chiếu, đi lần lượt các mục 1 → 4.</li><li>Làm mẫu trước, dùng hình để HS quan sát lại; bật Soi gương khi HS đứng đối diện màn hình.</li></ul>
+   <h3>Học sinh</h3><ul><li>Xem từng nhịp, tập chậm rồi nhanh dần; dùng Gương tập để tự so động tác; làm Thử tài; đánh dấu Sổ tập tuần.</li></ul>
+   <h3>Thiết bị</h3><p>Máy tính, điện thoại hoặc TV có trình duyệt (Edge, Chrome); loa để nghe đếm nhịp; camera nếu dùng Gương tập. Không cần đăng nhập.</p></div>
+  <div class="the"><h2>Nguồn và bản quyền</h2>
+   <ul><li>Nội dung bài học viết tóm lược theo SGK Giáo dục thể chất 7, bộ Kết nối tri thức với cuộc sống (NXB Giáo dục Việt Nam), trang 39–42. Bản quyền SGK thuộc tác giả và nhà xuất bản.</li>
+    <li>Hình vẽ, hoạt hình, mô phỏng trò chơi được tạo riêng cho học liệu này; không dùng ảnh chụp từ sách, không dùng ảnh học sinh.</li>
+    <li>Có sử dụng công cụ trí tuệ nhân tạo Claude (Anthropic) để hỗ trợ soạn mã và vẽ hình; giáo viên kiểm tra, chỉnh sửa và chịu trách nhiệm về nội dung.</li>
+    <li>Không thu thập thông tin cá nhân; phiếu đánh giá chỉ dùng mã HS, lưu trên máy người dùng. Hình từ camera không lưu, không gửi đi.</li></ul></div>
+ </div>
+</section>
+</main>
+<footer>Nội dung tóm tắt theo SGK Giáo dục thể chất 7 (Kết nối tri thức), trang 39–42. Hình vẽ minh hoạ riêng, chỉ để gợi nhớ tư thế; động tác chuẩn theo thầy cô làm mẫu và SGK.</footer>
+
+<script>/*GIONG-VIET-BAT*/
+const GIONG_VIET = {};
+let __amDang = null, __giongMay = null;
+function __chuanGiong(t){ return String(t).normalize("NFC").replace(/\s+/g, " ").trim(); }
+function __choDeNghe(t){
+  const doi = [["π"," pi "],["cm³"," xăng-ti-mét khối"],["cm²"," xăng-ti-mét vuông"],["dm³"," đề-xi-mét khối"],["m³"," mét khối"],
+    ["m²"," mét vuông"],["×"," nhân "],["÷"," chia "],["−"," trừ "],["≈"," xấp xỉ "],["="," bằng "],["+"," cộng "]];
+  t = String(t).replace(/<[^>]+>/g, "");
+  for (const [a, b] of doi) t = t.split(a).join(b);
+  return __chuanGiong(t.replace(/(\d)\s*cm\b/g, "$1 xăng-ti-mét").replace(/(\d)\s*m\b/g, "$1 mét"));
+}
+function __timGiongMay(){ try { const ds = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang));
+  __giongMay = ds.find(v => /Natural|Online|HoaiMy|Hoài/i.test(v.name)) || ds[0] || null; } catch(e){} return __giongMay; }
+try { if (window.speechSynthesis){ __timGiongMay(); speechSynthesis.addEventListener("voiceschanged", __timGiongMay); } } catch(e){}
+function coGiongViet(chu){ return !!(GIONG_VIET[__chuanGiong(chu)] || __giongMay || __timGiongMay()); }
+function dungGiong(){ try { if (__amDang){ __amDang.pause(); __amDang = null; } if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+function __baoChuaCoGiong(){ try { if (document.getElementById("__baoGiong")) return; const d = document.createElement("div"); d.id = "__baoGiong";
+  d.setAttribute("role", "status");
+  d.textContent = "Máy chưa có giọng đọc tiếng Việt cho câu này. Mở bằng Microsoft Edge (có mạng) để nghe giọng Việt, hoặc cài thêm giọng Tiếng Việt: Cài đặt Windows → Thời gian và ngôn ngữ → Giọng nói.";
+  d.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;background:#1f2937;color:#fff;padding:12px 16px;border-radius:12px;font:15px/1.4 system-ui,sans-serif;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.3)";
+  document.body.appendChild(d); setTimeout(() => d.remove(), 7000); } catch(e){} }
+function __docMay(chu, toc){
+  if (!__giongMay){ __baoChuaCoGiong(); return; }   // KHÔNG có giọng Việt → báo, không đọc bằng giọng Anh
+  const u = new SpeechSynthesisUtterance(chu); u.voice = __giongMay; u.lang = __giongMay.lang; u.rate = toc || 0.9; speechSynthesis.speak(u);
+}
+function docGiongViet(goc, chuMay, toc){
+  dungGiong(); const k = __chuanGiong(goc);
+  if (GIONG_VIET[k]){ try { __amDang = new Audio(GIONG_VIET[k]); const h = __amDang.play(); if (h && h.catch) h.catch(() => {}); return; } catch(e){} }
+  try { if (!window.speechSynthesis){ __baoChuaCoGiong(); return; }
+    const chu = chuMay || __choDeNghe(goc);
+    if (!__giongMay && !__timGiongMay() && !speechSynthesis.getVoices().length){   // Chrome nạp danh sách giọng chậm
+      setTimeout(() => { __timGiongMay(); __docMay(chu, toc); }, 700); return; }
+    __docMay(chu, toc); } catch(e){}
+}
+/*GIONG-VIET-HET*/</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- TƯ THẾ: góc tính từ phương thẳng đứng hướng xuống; dương = về phía phải màn hình; L = tay/chân TRÁI người tập ---------- */
+const V={f:1,w:6,hw:4,lean:-5,head:-14,aL:[162,166],aR:[196,192],lL:[14,10],lR:[-28,-28]};
+const P=[
+ {f:0,w:27,hw:13,lean:0,head:0,aL:[7,4],aR:[-7,-4],lL:[2,1],lR:[-2,-1]},
+ {f:0,w:27,hw:13,lean:0,head:0,aL:[90,90],aR:[-90,-90],lL:[14,13],lR:[-14,-13]},
+ V,
+ {f:1,w:8,hw:4,lean:58,head:8,aL:[-62,-68],aR:[-82,-90],lL:[35,35],lR:[38,-32]},
+ V,
+ {f:1,w:6,hw:4,lean:-6,head:0,aL:[90,90],aR:[92,92],lL:[0,0],lR:[88,89]},
+ {f:1,w:20,hw:5,lean:0,head:0,aL:[97,97],aR:[-97,-97],lL:[5,3],lR:[-28,-28],ngua:1},
+ {f:1,w:20,hw:5,lean:78,head:-48,aL:[92,92],aR:[-92,-92],lL:[2,0],lR:[-92,-92]},
+ V,
+ {f:0,w:27,hw:13,lean:0,head:0,aL:[90,90],aR:[-90,-90],lL:[14,13],lR:[-14,-13]},
+ {f:-1,w:6,hw:4,lean:5,head:14,aL:[-196,-192],aR:[-162,-166],lL:[28,28],lR:[-14,-10]}
+];
+const NHIP=[
+ ["Tư thế chuẩn bị","Đứng nghiêm.",["Hai gót chân chạm nhau","Thân thẳng, mắt nhìn trước"]],
+ ["Dang ngang","Chân trái bước sang ngang rộng bằng vai, hai tay dang ngang, bàn tay sấp. Đầu thẳng, mắt nhìn phía trước.",["Hai chân rộng bằng vai","Hai tay ngang vai, lòng bàn tay úp"]],
+ ["Quay trái, vươn chữ V","Toàn thân xoay sang trái thành đứng chân trước chân sau, trọng lượng dồn lên chân trái, chân phải chạm đất bằng nửa trước bàn chân. Hai tay đưa xuống, sang trái rồi lên cao thành chữ V, lòng bàn tay hướng vào nhau, đầu ngửa.",["Trọng lượng ở chân trái (chân trước)","Chân phải chỉ chạm đất bằng nửa trước bàn chân","Ngửa đầu, tay cao chữ V"]],
+ ["Gập thân","Chân phải khuỵu gối, trọng lượng chuyển về chân phải, chân trái duỗi thẳng, thân ngả ra trước. Hai tay từ trên đưa ra trước, xuống dưới, ra sau, chếch sang hai bên, lòng bàn tay hướng vào nhau.",["Gối phải khuỵu, gối trái thẳng","Tay đưa theo đường vòng: trước → dưới → sau"]],
+ ["Vươn lại chữ V","Chân phải duỗi thẳng, thân vươn lên cao, trọng lượng chuyển lên chân trái. Hai tay đưa lên cao thành chữ V, lòng bàn tay hướng vào nhau, trở về tư thế nhịp 2.",["Thân vươn cao, trọng lượng ở chân trái","Giống hệt nhịp 2"]],
+ ["Đá chân trước","Chân phải đưa nhanh từ sau ra trước, lên cao ngang hông, đồng thời hai tay đưa thẳng ra trước, bàn tay sấp.",["Chân đá thẳng, cao ngang hông","Chân trụ (trái) vững, hai tay song song phía trước"]],
+ ["Thu chân, tay dang ngang","Chân phải đưa ra sau, nửa trước bàn chân chạm đất, đồng thời hai tay sang ngang, bàn tay ngửa.",["Lòng bàn tay ngửa lên","Chân phải ở sau, chạm đất bằng nửa trước bàn chân"]],
+ ["Thăng bằng sấp","Thân ngả ra trước, chân phải đưa ra sau, lên cao ngang hông, hai tay sang ngang, bàn tay sấp, đầu ngửa, mắt nhìn phía trước.",["Chân phải cao ngang hông, thẳng","Giữ thăng bằng trên chân trái","Ngẩng đầu, mắt nhìn trước"]],
+ ["Hạ chân, vươn chữ V","Chân phải hạ, chạm đất bằng nửa trước bàn chân, thân thẳng và vươn lên cao, hai tay đưa lên cao thành chữ V, lòng bàn tay hướng vào nhau, trở về tư thế nhịp 2.",["Hạ chân nhẹ, không rơi người","Giống nhịp 2"]],
+ ["Quay phải, dang ngang","Toàn thân xoay sang phải thành đứng hai chân rộng bằng vai. Tay phải từ trên đưa ra trước, xuống dưới rồi sang ngang; tay trái hạ ngang vai, bàn tay sấp. Trở về tư thế nhịp 1.",["Hai chân rộng bằng vai","Giống nhịp 1: tay ngang vai, úp bàn tay"]],
+ ["Như nhịp 2, đổi bên","Thực hiện như nhịp 2 nhưng đổi chân, đổi hướng: quay sang phải, trọng lượng ở chân phải (chân trước), chân trái chạm đất phía sau bằng nửa trước bàn chân.",["Lần này chân phải là chân trước","Tay cao chữ V, đầu ngửa"]]
+];
+const DAI={th:66,sh:62,than:80,ct:42,ct2:40};
+const rad=a=>a*Math.PI/180, di=(p,a,l)=>[p[0]+l*Math.sin(rad(a)),p[1]+l*Math.cos(rad(a))];
+const tron=(a,b,t)=>a+(b-a)*t, tron2=(a,b,t)=>[tron(a[0],b[0],t),tron(a[1],b[1],t)];
+function noi(A,B,t){return {f:t<.5?A.f:B.f,ngua:t<.5?A.ngua:B.ngua,w:tron(A.w,B.w,t),hw:tron(A.hw,B.hw,t),lean:tron(A.lean,B.lean,t),head:tron(A.head,B.head,t),
+ aL:tron2(A.aL,B.aL,t),aR:tron2(A.aR,B.aR,t),lL:tron2(A.lL,B.lL,t),lR:tron2(A.lR,B.lR,t)};}
+
+function nguoi(p,cx,dat,k){
+ const sau=l=>di(di([0,0],l[0],DAI.th),l[1],DAI.sh);
+ const fL=sau(p.lL),fR=sau(p.lR), sw=p.hw;
+ const hy=dat-7-Math.max(fL[1],fR[1]);
+ const lech=-(fL[0]+fR[0])*.28;
+ const H=[lech,hy], N=di(H,180-p.lean,DAI.than);
+ const huong=[Math.cos(rad(p.lean)),Math.sin(rad(p.lean))];
+ const lon=(p.f===0)?1:0;
+ const vaiL=[N[0]+huong[0]*p.w*(p.f===0?1:.5),N[1]+huong[1]*p.w*(p.f===0?1:.5)+8];
+ const vaiR=[N[0]-huong[0]*p.w*(p.f===0?1:.5),N[1]-huong[1]*p.w*(p.f===0?1:.5)+8];
+ const hongL=[H[0]+sw,H[1]], hongR=[H[0]-sw,H[1]];
+ const D=(pts,mau,day)=>`<polyline points="${pts.map(q=>q.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${mau}" stroke-width="${day}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const chan=(g,l,xa)=>{const goi=di(g,l[0],DAI.th),co=di(goi,l[1],DAI.sh);
+   const hf=p.f!==0?p.f:(g[0]>=H[0]?1:-1);
+   const nhon=(l[1]<-18&&p.f===1&&l[1]>-60)||(l[1]>18&&p.f===-1);
+   const mui=nhon?[co[0]+hf*9,co[1]+6]:(Math.abs(l[1])>60?[co[0]+Math.sign(l[1])*14,co[1]-5]:[co[0]+hf*(p.f===0?11:17),co[1]+3]);
+   return D([g,goi,co],xa?"#12703c":"#1f9d57",17)+D([co,mui],xa?"#b9c6d2":"#fff",11)+D([co,mui],xa?"#8fa0af":"#c3d2de",3);};
+ const tay=(v,a,xa,mau)=>{const kh=di(v,a[0],DAI.ct),bt=di(kh,a[1],DAI.ct2);
+   return D([v,di(v,a[0],DAI.ct*.55)],xa?"#cfdbe6":"#fff",14)+D([di(v,a[0],DAI.ct*.55),kh,bt],xa?"#e2a982":"#f6c29b",9)+
+   `<circle cx="${bt[0]}" cy="${bt[1]}" r="6" fill="${xa?"#e2a982":"#f6c29b"}"/>`+(p.ngua?`<circle cx="${bt[0]}" cy="${bt[1]-2}" r="3" fill="#e2756b"/>`:"");};
+ const than=`<polygon points="${[vaiL,vaiR,[hongR[0]-(p.f?7:0),hongR[1]],[hongL[0]+(p.f?7:0),hongL[1]]].map(q=>q.join(",")).join(" ")}" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>`+
+   D([N,H],"#e7eef5",4)+D([[hongL[0]+(p.f?6:0),H[1]+1],[hongR[0]-(p.f?6:0),H[1]+1]],"#12703c",14);
+ const d=di(N,180-p.lean-p.head*(p.f===0?0:1),30);
+ const nghieng=p.f===0?0:p.lean+p.head;
+ let mat;
+ if(p.f===0) mat=`<circle cx="-7" cy="0" r="2.6" fill="#22313f"/><circle cx="7" cy="0" r="2.6" fill="#22313f"/><path d="M-6 9 Q0 13 6 9" stroke="#b4534a" stroke-width="2" fill="none"/>`;
+ else mat=`<circle cx="${9*p.f}" cy="-1" r="2.6" fill="#22313f"/><path d="M${17*p.f} 1 l${5*p.f} 4 l${-5*p.f} 2" fill="#f6c29b"/><path d="M${7*p.f} 10 q${4*p.f} 2 ${8*p.f} -1" stroke="#b4534a" stroke-width="2" fill="none"/>`;
+ const toc=p.f===0?`<path d="M-19 1 Q-22 -23 0 -23 Q22 -23 19 1 Q13 -13 0 -12 Q-13 -13 -19 1Z" fill="#2b2320"/>`
+   :`<path d="M${-19*p.f} 8 Q${-24*p.f} -22 0 -23 Q${20*p.f} -22 ${19*p.f} -7 Q${2*p.f} -14 ${-6*p.f} -2 Q${-9*p.f} 10 ${-19*p.f} 8Z" fill="#2b2320"/>`;
+ const dau=D([N,d],"#f0b78c",12)+`<g transform="translate(${d[0]} ${d[1]}) rotate(${nghieng})"><circle r="19" fill="#f6c29b"/>${toc}${mat}</g>`;
+ /* quay phải màn hình: bên PHẢI người tập gần mắt nhìn; quay trái: bên TRÁI gần */
+ let lop;
+ if(p.f===1) lop=tay(vaiL,p.aL,1)+chan(hongL,p.lL,1)+chan(hongR,p.lR,0)+than+dau+tay(vaiR,p.aR,0);
+ else if(p.f===-1) lop=tay(vaiR,p.aR,1)+chan(hongR,p.lR,1)+chan(hongL,p.lL,0)+than+dau+tay(vaiL,p.aL,0);
+ else lop=chan(hongL,p.lL,0)+chan(hongR,p.lR,0)+than+dau+tay(vaiL,p.aL,0)+tay(vaiR,p.aR,0);
+ return `<ellipse cx="${cx}" cy="${dat+2}" rx="${80*k}" ry="${8*k}" fill="#0b3b2233"/><g transform="translate(${cx} ${dat}) scale(${k}) translate(0 ${-dat})"><g transform="translate(0 0)">${lop}</g></g>`;
+}
+function veNguoi(svg,p,opt={}){
+ const g=nguoi(p,210,372,1);
+ svg.innerHTML=(opt.guong?`<g transform="translate(420 0) scale(-1 1)">${g}</g>`:g)+(opt.nhan?`<text x="16" y="32" font-size="18" font-weight="700" fill="#08477d">${opt.nhan}</text>`:"");
+}
+function anhNhip(i,chu){ return `<svg viewBox="44 20 332 370">${nguoi(P[i],210,372,1)}</svg>${chu}`; }
+
+/* ---------- ÂM THANH ---------- */
+let ac=null, coTieng=true;
+function keu(f=880,d=.12,v=.2){ try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d);}catch(e){} }
+const CAU_DOC=["Chuẩn bị","Một","Hai","Ba","Bốn","Năm","Sáu","Bảy","Tám","Chín","Mười"];
+function noiTieng(t){ if(typeof docGiongViet==="function") docGiongViet(t); }
+function dem(i){ if(!coTieng)return; keu(i===1?1100:760); if(typeof coGiongViet!=="function"||coGiongViet(CAU_DOC[i])) noiTieng(CAU_DOC[i]); }
+
+/* ---------- MÀN HỌC ĐỘNG TÁC ---------- */
+let nhip=0, guong=false, hienTai=P[0], anim=0, may=null;
+const svTap=$("#svTap");
+function chuyen(i,ms=450){
+ nhip=i; const A=hienTai,B=P[i]; cancelAnimationFrame(anim); const t0=performance.now();
+ const buoc=now=>{const t=ms?Math.min(1,(now-t0)/ms):1, e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; hienTai=noi(A,B,e); veNguoi(svTap,hienTai,{guong,nhan:i?"Nhịp "+i:"TTCB"}); if(t<1)anim=requestAnimationFrame(buoc);};
+ ms?anim=requestAnimationFrame(buoc):buoc(t0);
+ $("#so").textContent=i||"CB"; $("#ten").textContent=NHIP[i][0]; $("#moTa").textContent=NHIP[i][1];
+ $("#chuY").innerHTML=NHIP[i][2].map(x=>`<li>${x}</li>`).join("");
+ $$("#daiNhip button").forEach((b,k)=>b.classList.toggle("on",k===i));
+}
+function dung(){ clearTimeout(may); may=null; $("#chay").textContent="▶ Tập liên hoàn"; }
+function chayLienHoan(){
+ if(may){dung();return;}
+ const [a,b]=$("#doan").value.split("-").map(Number); let i=a, moi=true; $("#chay").textContent="⏸ Dừng";
+ const ms=()=>Number($("#tocDo").value);
+ chuyen(a-1,300);
+ const tiep=()=>{ if(moi){moi=false;} chuyen(i,Math.min(600,ms()*.55)); dem(i); if(i<b){i++; may=setTimeout(tiep,ms());} else may=setTimeout(dung,ms()); };
+ may=setTimeout(tiep,900); if(coTieng){keu(520,.2);noiTieng("Chuẩn bị");}
+}
+$("#daiNhip").innerHTML=NHIP.map((_,i)=>`<button aria-label="${i?"Nhịp "+i:"Tư thế chuẩn bị"}">${i||"CB"}</button>`).join("");
+$$("#daiNhip button").forEach((b,i)=>b.onclick=()=>{dung();chuyen(i);dem(i);});
+$("#chay").onclick=chayLienHoan;
+$("#truoc").onclick=()=>{dung();chuyen((nhip+10)%11);dem(nhip);};
+$("#sau").onclick=()=>{dung();chuyen((nhip+1)%11);dem(nhip);};
+$("#guong").onclick=e=>{guong=!guong;e.target.textContent="🪞 Soi gương: "+(guong?"bật":"tắt");e.target.classList.toggle("on",guong);chuyen(nhip,0);};
+$("#tieng").onclick=e=>{coTieng=!coTieng;e.target.textContent=coTieng?"🔊 Đếm nhịp: bật":"🔇 Đếm nhịp: tắt";e.target.classList.toggle("on",coTieng);if(!coTieng&&typeof dungGiong==="function")dungGiong();};
+$("#doan").onchange=dung;
+$("#doc").onclick=()=>noiTieng(NHIP[nhip][0]+". "+NHIP[nhip][1]);
+
+/* ---------- BÌA ---------- */
+let bia=0; const svBia=$("#svBia");
+function veBia(){ veNguoi(svBia,P[bia],{nhan:bia?"Nhịp "+bia:"TTCB"}); }
+setInterval(()=>{ if($("#trang-chu").classList.contains("on")){bia=(bia+1)%11;veBia();} },1400);
+$("#anhNho").innerHTML=P.slice(1).map((_,i)=>`<button data-n="${i+1}">${anhNhip(i+1,"Nhịp "+(i+1))}</button>`).join("");
+$$("#anhNho button").forEach(b=>b.onclick=()=>{di_("hoc");chuyen(Number(b.dataset.n));});
+
+/* ---------- ĐỒNG HỒ ---------- */
+let giay=120, dat0=120, dhT=null;
+const veDH=()=>$("#dh").textContent=String(giay/60|0).padStart(2,"0")+":"+String(giay%60).padStart(2,"0");
+function dhDung(){clearInterval(dhT);dhT=null;$("#dhChay").textContent="▶ Chạy";}
+$$("[data-phut]").forEach(b=>b.onclick=()=>{dhDung();giay=dat0=b.dataset.phut*60;veDH();});
+$("#dhChay").onclick=()=>{ if(dhT){dhDung();return;} if(!giay)giay=dat0; keu(600,.1); $("#dhChay").textContent="⏸ Dừng";
+ dhT=setInterval(()=>{giay--;veDH();if(giay<=0){dhDung();[0,250,500].forEach(t=>setTimeout(()=>keu(1200,.22),t));}},1000); };
+
+/* ---------- LUYỆN TẬP ---------- */
+const LT={
+ "ca-nhan":["Luyện tập cá nhân",["Tập từng nhịp, đếm to, rõ.","Tập nhịp 1→6, rồi 7→10, rồi 1→10.","Đếm từ chậm đến nhanh, thực hiện 2–3 lần."]],
+ "cap-doi":["Luyện tập cặp đôi",["Luân phiên đếm nhịp cho bạn tập liên hoàn 1→10, từ chậm đến nhanh.","Đúng tư thế, đúng hướng, liên tục; thực hiện 2–3 lần.","Tự đánh giá và đánh giá bạn."]],
+ "nhom":["Luyện tập nhóm",["Luân phiên chỉ huy nhóm tập liên hoàn 10 nhịp, từ chậm đến nhanh.","Giữ đúng nhịp điệu, thực hiện 2–3 lần.","Quan sát, nhận xét kết quả của các bạn trong nhóm."]]
+};
+function chonLT(k){
+ $$("[data-nhom]").forEach(b=>b.classList.toggle("on",b.dataset.nhom===k));
+ $("#ltTen").textContent=LT[k][0]; $("#ltViec").innerHTML=LT[k][1].map(x=>`<li>${x}</li>`).join("");
+ const hang={"ca-nhan":[[210,5]],"cap-doi":[[120,5],[300,0]],"nhom":[[60,5],[140,5],[220,5],[300,5],[375,0]]}[k];
+ $("#svLT").innerHTML=hang.map(([x,n])=>nguoi(P[n],x,205,k==="nhom"?.5:.6)).join("")+(k!=="ca-nhan"?`<text x="${hang.at(-1)[0]}" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#e0550c">“1, 2, 3…”</text>`:"");
+}
+$$("[data-nhom]").forEach(b=>b.onclick=()=>chonLT(b.dataset.nhom));
+const TC_DG=["Đúng tư thế","Đúng hướng","Liên tục giữa các nhịp","Đúng nhịp đếm"];
+let diem=[0,0,0,0];
+$("#maHS").innerHTML=Array.from({length:60},(_,i)=>`<option>HS${String(i+1).padStart(2,"0")}</option>`).join("");
+function veSao(){ $("#bangSao").innerHTML=TC_DG.map((t,i)=>`<tr><td>${t}</td><td>${[1,2,3].map(s=>`<button class="sao ${diem[i]>=s?"on":""}" data-i="${i}" data-s="${s}" aria-label="${t}: ${s} sao">★</button>`).join("")}</td></tr>`).join("");
+ $$(".sao").forEach(b=>b.onclick=()=>{diem[b.dataset.i]=Number(b.dataset.s);veSao();}); }
+const doc_=(k,m)=>{try{return JSON.parse(localStorage.getItem(k))??m}catch(e){return m}}, ghi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const demPhieu=()=>$("#daLuu").textContent=`Đã lưu ${doc_("td7_phieu",[]).length} phiếu trên máy này. Sao: 1 = cần cố gắng · 2 = được · 3 = tốt.`;
+$("#luu").onclick=()=>{ if(diem.includes(0)){$("#daLuu").textContent="Em chấm đủ 4 dòng rồi mới lưu nhé.";return;}
+ const ds=doc_("td7_phieu",[]); ds.push([new Date().toLocaleDateString("vi-VN"),$("#maHS").value,$("#nguoiCham").value,...diem]); ghi("td7_phieu",ds); keu(990,.2); diem=[0,0,0,0]; veSao(); demPhieu(); };
+$("#xuat").onclick=()=>{ const csv="﻿"+[["Ngày","Mã HS","Người chấm",...TC_DG],...doc_("td7_phieu",[])].map(r=>r.join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="phieu-the-duc-lien-hoan.csv";a.click(); };
+
+/* ---------- GƯƠNG TẬP (camera: chỉ trên máy, không lưu, không gửi) ---------- */
+const gV=$("#gVideo"), svG=$("#svGuong");
+let gLuong=null, gHen=[], gGhi=null, gVideoURL=null, gMoc=[], gLuot=0, gTu=P[0], gAnim=0, gDat=new Set(), gXemLai=false;
+function gMau(i,ms=500){ cancelAnimationFrame(gAnim); const A=gTu,B=P[i],t0=performance.now();
+ const f=now=>{const u=ms?Math.min(1,(now-t0)/ms):1; gTu=noi(A,B,u); veNguoi(svG,gTu,{guong:true,nhan:i?"Nhịp "+i:"Chuẩn bị"}); if(u<1)gAnim=requestAnimationFrame(f);}; f(t0); }
+const hen=(fn,ms)=>gHen.push(setTimeout(fn,ms)), huyHen=()=>{gHen.forEach(clearTimeout);gHen=[];$("#gDem").textContent="";};
+const nutG=(bat,tap,xem,xoa)=>{$("#gBat").disabled=!bat;$("#gTap").disabled=!tap;$("#gXem").disabled=!xem;$("#gXoa").disabled=!xoa;};
+function gBoVideo(){ gXemLai=false; gV.onended=gV.ontimeupdate=null; if(gVideoURL){URL.revokeObjectURL(gVideoURL);gVideoURL=null;} gV.removeAttribute("src"); }
+function gXoaHet(){ gLuot++; huyHen(); if(gGhi&&gGhi.state!=="inactive"){gGhi.onstop=null;gGhi.stop();} gGhi=null;
+ if(gLuong){gLuong.getTracks().forEach(x=>x.stop());gLuong=null;} gV.srcObject=null; gBoVideo(); gV.load(); gDat.clear();
+ $("#gAnh").innerHTML=""; $("#gKQ").hidden=true; $("#gNen").hidden=false; $("#gTin").textContent=""; nutG(true,false,false,false); gTu=P[0]; gMau(0,0); }
+async function gMoCamera(){ const luot=gLuot;
+ try{ const l=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:960},height:{ideal:720}},audio:false});
+  if(luot!==gLuot||!$("#guong-tap").classList.contains("on")){l.getTracks().forEach(x=>x.stop());return;}
+  gLuong=l; gBoVideo(); gV.srcObject=l; await gV.play(); $("#gNen").hidden=true; nutG(false,true,false,true); $("#gTin").textContent="Camera đã bật. Đứng vào chỗ, thấy trọn người rồi bấm Tập cùng mẫu."; }
+ catch(e){ $("#gTin").textContent="Chưa mở được camera. Hãy cho phép dùng camera (biểu tượng 🔒 cạnh địa chỉ trang), đóng ứng dụng khác đang dùng camera, hoặc dùng Edge/Chrome."; } }
+function gChup(){ if(!gV.videoWidth)return ""; const c=document.createElement("canvas"); c.width=336; c.height=320; const x=c.getContext("2d");
+ const r=c.width/c.height; let w=gV.videoWidth,h=gV.videoHeight; if(w/h>r)w=h*r; else h=w/r;
+ x.translate(c.width,0); x.scale(-1,1); x.drawImage(gV,(gV.videoWidth-w)/2,(gV.videoHeight-h)/2,w,h,0,0,c.width,c.height); return c.toDataURL("image/jpeg",.8); }
+function gDiemSo(){ $("#gDiem").textContent=`Em tự thấy đúng ${gDat.size}/10 nhịp ${gDat.size===10?"⭐⭐⭐":gDat.size>=7?"⭐⭐":gDat.size>=4?"⭐":""}`; }
+function gThemAnh(i,anh){ const b=document.createElement("button"); b.className="cap";
+ b.innerHTML=`<div class="hai2"><svg viewBox="0 0 420 400">${`<g transform="translate(420 0) scale(-1 1)">${nguoi(P[i],210,372,1)}</g>`}</svg>${anh?`<img alt="Ảnh em ở nhịp ${i}" src="${anh}">`:""}</div>Nhịp ${i}`;
+ b.onclick=()=>{ gDat.has(i)?gDat.delete(i):gDat.add(i); b.classList.toggle("dat",gDat.has(i)); b.lastChild.textContent="Nhịp "+i+(gDat.has(i)?" ✅":""); gDiemSo(); };
+ $("#gAnh").append(b); }
+function gTapCung(){ if(!gLuong)return; huyHen(); gBoVideo(); gV.srcObject=gLuong; gV.playbackRate=1; gV.play(); gDat.clear(); $("#gAnh").innerHTML=""; $("#gKQ").hidden=true;
+ const ms=Number($("#gToc").value), manh=[]; gMoc=[]; nutG(false,false,false,true); gMau(0); $("#gTin").textContent="Chuẩn bị…";
+ [5,4,3,2,1].forEach((s,k)=>hen(()=>{$("#gDem").textContent=s;keu(600,.1);},k*1000));
+ hen(()=>{ $("#gDem").textContent=""; $("#gTin").textContent="Đang tập…"; let t0=performance.now();
+  try{ gGhi=new MediaRecorder(gLuong); gGhi.ondataavailable=e=>e.data.size&&manh.push(e.data); gGhi.start(); }catch(e){ gGhi=null; }
+  for(let i=1;i<=10;i++){ hen(()=>{ gMoc.push((performance.now()-t0)/1000); gMau(i,Math.min(600,ms*.4)); dem(i); },(i-1)*ms);
+    hen(()=>gThemAnh(i,gChup()),(i-1)*ms+ms*.85); }
+  hen(()=>{ const xong=()=>{ if(manh.length){gVideoURL=URL.createObjectURL(new Blob(manh,{type:manh[0].type}));} nutG(false,true,!!gVideoURL,true);
+      $("#gKQ").hidden=false; gDiemSo(); $("#gTin").textContent="Xong! Kéo xuống so từng nhịp, hoặc bấm Xem lại chậm."; keu(1200,.3); };
+    if(gGhi&&gGhi.state!=="inactive"){gGhi.onstop=xong;gGhi.stop();}else xong(); },10*ms+300);
+ },5000); }
+function gXemCham(){ if(!gVideoURL)return; gXemLai=true; gV.srcObject=null; gV.src=gVideoURL; let cuoi=0; gMau(0,0);
+ gV.ontimeupdate=()=>{ let n=0; gMoc.forEach((m,k)=>{if(gV.currentTime>=m)n=k+1;}); if(n!==cuoi){cuoi=n;gMau(n,400);} };
+ gV.onended=()=>{ $("#gTin").textContent="Hết đoạn xem lại."; gV.ontimeupdate=gV.onended=null; };
+ gV.playbackRate=.5; gV.play(); $("#gTin").textContent="Đang xem lại ở nửa tốc độ, hình mẫu chạy theo."; }
+$("#gBat").onclick=gMoCamera; $("#gTap").onclick=gTapCung; $("#gXem").onclick=gXemCham; $("#gXoa").onclick=gXoaHet;
+addEventListener("pagehide",gXoaHet);
+
+/* ---------- TRÒ CHƠI ---------- */
+const TC={
+1:["Bật nhảy tiếp sức","Chia thành nhiều đội, mỗi đội 3 bạn đứng theo hàng dọc, các hàng cách nhau 5–6 m. Bạn số 1 đứng sau vạch xuất phát; bạn số 2 và 3 đứng trong vòng tròn trên đường di chuyển. Đường chơi dài 15–18 m.",
+ ["Có hiệu lệnh, bạn số 1 bật nhảy đến chỗ bạn số 2 và vỗ nhẹ vào lưng.","Bạn số 2 bật nhảy tiếp đến chỗ bạn số 3, vỗ nhẹ vào lưng.","Bạn số 3 bật nhanh về đích.","Chỉ xuất phát khi đã được bạn trước vỗ vào lưng.","Đội có bạn số 3 về đích đầu tiên thắng."],
+ "⚠️ Khởi động kĩ cổ chân, khớp gối. Tiếp đất bằng nửa trước bàn chân, hơi chùng gối. Sân phẳng, không trơn."],
+2:["Giữ bóng bằng lưng di chuyển ngang đến đích","Các đội có số người bằng nhau, đứng thành hàng dọc sau vạch xuất phát. Từng cặp đứng quay lưng vào nhau, dùng lưng giữ quả bóng (bóng đá hoặc bóng rổ). Đường chơi dài 8–10 m.",
+ ["Có hiệu lệnh, từng cặp giữ bóng bằng lưng và di chuyển ngang đến đích.","Bóng rơi thì nhặt và chơi tiếp tại chỗ rơi.","Cặp sau chỉ xuất phát khi cặp trước đã qua vạch đích.","Qua đích, đứng thành hàng dọc hướng về vạch xuất phát.","Đội hoàn thành đầu tiên thắng."],
+ "⚠️ Bước ngang chậm và đều, không bắt chéo chân, không xô đẩy bạn."]};
+let tc=1, tcA=0, tcT=0;
+const nguoiTren=(x,y,mau,so)=>`<g transform="translate(${x} ${y})"><ellipse cy="17" rx="13" ry="4" fill="#0002"/><path d="M-5 4 L-8 17 M5 4 L8 17" stroke="#1f6f43" stroke-width="5" stroke-linecap="round"/><rect x="-9" y="-14" width="18" height="20" rx="7" fill="${mau}"/><circle cy="-22" r="8" fill="#f6c29b"/><text y="1" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${so}</text></g>`;
+function veTC(t){
+ const mau=["#0a6fc2","#e0550c","#7b3fb0"]; let s="";
+ const chu=(x,y,n,a="middle")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="15" font-weight="700" fill="#14532d">${n}</text>`;
+ if(tc===1){
+  s+=`<path d="M70 20 V285 M545 20 V285" stroke="#fff" stroke-width="6"/>`+chu(70,305,"Xuất phát")+chu(545,305,"Đích")+chu(307,305,"← 15 – 18 m →");
+  [60,135,210].forEach((y,d)=>{const toc=[1,.93,.86][d];
+   s+=`<path d="M70 ${y+18} H545" stroke="#fff8" stroke-width="2" stroke-dasharray="6 6"/>`;
+   [228,386].forEach(x=>s+=`<ellipse cx="${x}" cy="${y+16}" rx="24" ry="9" fill="none" stroke="#e0550c" stroke-width="3"/>`);
+   const moc=[[42,228],[228,386],[386,568]], q=Math.min(2.999,t*3*toc), g=q|0, u=q-g;
+   for(let n=0;n<3;n++){ let x=moc[n][0], nhay=0;
+     if(n<g) x=moc[n][1]-22; else if(n===g&&t>0){x=moc[n][0]+(moc[n][1]-moc[n][0]-(n<2?14:0))*u; nhay=Math.abs(Math.sin(u*Math.PI*4))*20;}
+     s+=nguoiTren(x,y-nhay,mau[d],n+1); }
+  });
+ } else {
+  s+=`<path d="M110 20 V285 M490 20 V285" stroke="#fff" stroke-width="6"/>`+chu(110,305,"Vạch xuất phát")+chu(490,305,"Vạch đích")+chu(300,305,"← 8 – 10 m →");
+  [75,200].forEach((y,d)=>{const toc=[1,.85][d], q=Math.min(3,t*3*toc);
+   for(let c=0;c<3;c++){ const u=Math.max(0,Math.min(1,q-c));
+     let x = u>0? 140+400*u : 92-c*38, ox=0, yy=y+(u>0?0:4);
+     if(u>=1) x=575-c*26;
+     if(u>0&&u<1) s+=nguoiTren(x,yy-20,mau[d],c*2+1)+`<circle cx="${x+1}" cy="${yy}" r="11" fill="#e8842c" stroke="#7a3d0b" stroke-width="2"/>`+nguoiTren(x,yy+36,mau[d],c*2+2);
+     else s+=nguoiTren(x,yy-20,mau[d],c*2+1)+nguoiTren(x,yy+36,mau[d],c*2+2);
+   }});
+ }
+ $("#svTC").innerHTML=s;
+}
+function chonTC(n){ tc=n; cancelAnimationFrame(tcA); $$("[data-tc]").forEach(b=>b.classList.toggle("on",Number(b.dataset.tc)===n));
+ const d=TC[n]; $("#tcTen").textContent=d[0]; $("#tcCB").textContent=d[1]; $("#tcCach").innerHTML=d[2].map(x=>`<li>${x}</li>`).join(""); $("#tcAT").textContent=d[3]; veTC(tcT=0); }
+$$("[data-tc]").forEach(b=>b.onclick=()=>chonTC(Number(b.dataset.tc)));
+$("#moPhong").onclick=()=>{ cancelAnimationFrame(tcA); const t0=performance.now(), dai=9000; keu(900,.3);
+ const f=now=>{tcT=Math.min(1,(now-t0)/dai); veTC(tcT); if(tcT<1)tcA=requestAnimationFrame(f);}; tcA=requestAnimationFrame(f); };
+
+/* ---------- THỬ TÀI ---------- */
+const tronDS=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* nhịp 4, 8 trùng hình nhịp 2; nhịp 9 trùng nhịp 1 → chỉ hỏi các hình riêng */
+const hinhCau=[[1,"1 hoặc 9"],[2,"2, 4 hoặc 8"],[3,"3"],[5,"5"],[6,"6"],[7,"7"],[10,"10"]];
+const chuCau=[["Ở nhịp 3, chân nào khuỵu gối?",["Chân phải","Chân trái","Cả hai chân"],0,"Nhịp 3: khuỵu gối phải, chân trái duỗi thẳng."],
+ ["Ở nhịp 5, chân phải đá ra trước cao ngang đâu?",["Ngang hông","Ngang vai","Ngang gối"],0,"Chân phải đá cao ngang hông."],
+ ["Nhịp nào bàn tay ngửa khi dang ngang?",["Nhịp 6","Nhịp 1","Nhịp 7"],0,"Nhịp 6 bàn tay ngửa; nhịp 1 và 7 bàn tay sấp."],
+ ["Nhịp 10 giống nhịp nào, chỉ đổi chân và đổi hướng?",["Nhịp 2","Nhịp 3","Nhịp 5"],0,"Nhịp 10 làm như nhịp 2 nhưng đổi bên."]];
+let ds=[], cau=0, dung_=0, daChon=false;
+function moQuiz(){ ds=tronDS([...hinhCau.map(h=>({h})),...chuCau.map(c=>({c}))]); cau=0; dung_=0; veCau(); }
+function phaoGiay(){ for(let i=0;i<60;i++){const e=document.createElement("i");e.className="giay";e.style.left=Math.random()*100+"vw";e.style.background=["#f26a1b","#0a6fc2","#1ba85d","#f5a400","#c8382f"][i%5];e.style.animationDelay=Math.random()*.4+"s";document.body.append(e);setTimeout(()=>e.remove(),2000);} }
+function veCau(){
+ daChon=false; $("#tiep").hidden=true; $("#phanHoi").textContent="";
+ if(cau>=ds.length){ $("#tien").textContent="Hoàn thành"; $("#cauHoi").textContent=`Em đúng ${dung_}/${ds.length} câu ${"⭐".repeat(dung_===ds.length?3:dung_>=ds.length*.7?2:1)}`; $("#dapAn").innerHTML=""; veNguoi($("#svDoan"),V); phaoGiay(); return; }
+ const q=ds[cau]; $("#tien").textContent=`Câu ${cau+1}/${ds.length} · đúng ${dung_}`;
+ let chon, dungLa, giai;
+ if(q.h){ veNguoi($("#svDoan"),P[q.h[0]]); $("#cauHoi").textContent="Tư thế này là của nhịp nào?";
+   dungLa="Nhịp "+q.h[1]; chon=tronDS([dungLa,...tronDS(hinhCau.filter(x=>x!==q.h)).slice(0,3).map(x=>"Nhịp "+x[1])]); giai=NHIP[q.h[0]][1]; }
+ else { const [hoi,pa,d,g]=q.c; veNguoi($("#svDoan"),P[0],{nhan:"Câu hỏi nhớ động tác"}); $("#cauHoi").textContent=hoi; dungLa=pa[d]; chon=tronDS(pa); giai=g; }
+ $("#dapAn").innerHTML=chon.map(c=>`<button>${c}</button>`).join("");
+ $$("#dapAn button").forEach(b=>b.onclick=()=>{ if(daChon)return; daChon=true; const ok=b.textContent===dungLa;
+   b.classList.add(ok?"dung":"sai"); $$("#dapAn button").forEach(x=>{if(x.textContent===dungLa)x.classList.add("dung");});
+   if(ok){dung_++;keu(1000,.1);setTimeout(()=>keu(1400,.18),110);phaoGiay();} else keu(220,.3);
+   $("#phanHoi").textContent=(ok?"✅ Chính xác! ":`❌ Chưa đúng. Đáp án: ${dungLa}. `)+giai; $("#tiep").hidden=false; });
+}
+$("#tiep").onclick=()=>{cau++;veCau();}; $("#lamLai").onclick=moQuiz;
+
+/* ---------- SỔ TẬP TUẦN ---------- */
+const NGAY=["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ nhật"];
+let tuan=doc_("td7_tuan",[0,0,0,0,0,0,0]);
+function veTuan(){ $("#tuan").innerHTML=NGAY.map((n,i)=>`<label class="tick"><input type="checkbox" data-i="${i}" ${tuan[i]?"checked":""}>${n}</label>`).join("");
+ $$("#tuan input").forEach(c=>c.onchange=()=>{tuan[c.dataset.i]=c.checked?1:0;ghi("td7_tuan",tuan);veTuan();});
+ $("#tong").textContent=`Em đã tập ${tuan.reduce((a,b)=>a+b,0)}/7 ngày 💪`; }
+
+/* ---------- ĐIỀU HƯỚNG (có chế độ chụp: #hoc&n=5) ---------- */
+const MAN=[["trang-chu","🏠 Trang chủ"],["khoi-dong","🔥 1. Mở đầu"],["hoc","🤸 2. Kiến thức mới"],["luyen-tap","🔁 3. Luyện tập"],["guong-tap","📷 Gương tập"],["tro-choi","🎯 Trò chơi"],["thu-tai","⭐ Thử tài"],["van-dung","🌱 4. Vận dụng"],["thong-tin","ℹ️ Thông tin"]];
+$("#menu").innerHTML=MAN.map(([k,t])=>`<button data-di="${k}">${t}</button>`).join("");
+function di_(k){ dung(); if(k!=="guong-tap")gXoaHet(); $$("main section").forEach(s=>s.classList.toggle("on",s.id===k)); $$("#menu button").forEach(b=>b.classList.toggle("on",b.dataset.di===k)); window.scrollTo(0,0); }
+$$("[data-di]").forEach(b=>b.onclick=()=>di_(b.dataset.di));
+gXoaHet(); veBia(); veDH(); chonLT("ca-nhan"); veSao(); demPhieu(); chonTC(1); moQuiz(); veTuan(); chuyen(0,0);
+(function(){ const [m,...ts]=location.hash.slice(1).split("&"); const q=Object.fromEntries(ts.map(x=>x.split("=")));
+ di_(MAN.some(x=>x[0]===m)?m:"trang-chu");
+ if(q.n){hienTai=P[q.n];chuyen(Number(q.n),0);} if(q.tc)chonTC(Number(q.tc)); if(q.t)veTC(Number(q.t)); if(q.nhom)chonLT(q.nhom); })();
+</script>
+</body>
+</html>
